@@ -20,7 +20,7 @@ struct filetype fts[] = {
 	{FT(sh), "\\.(ba|z)?sh$|(ba|z|k)shrc$|profile$"},	/* shell script */
 	{FT(py), "\\.py$"},					/* python */
 	{FT(js), "\\.js$"},					/* javascript */
-	{FT(html), "\\.(html?|css)$"},				/* html,css */
+	{FT(html), "\\.(html?|css|sgml)$"},			/* html,css */
 	{FT(diff), "\\.(patch|diff)$"}				/* diff */
 };
 int ftslen = LEN(fts);

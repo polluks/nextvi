@@ -1,8 +1,8 @@
 diff --git a/conf.c b/conf.c
-index 45585e3..c201e8c 100644
+index 2888d7c..ce3d820 100644
 --- a/conf.c
 +++ b/conf.c
-@@ -5,8 +5,8 @@
+@@ -4,8 +4,8 @@
  const int conf_mode = 0600;
  #define FTGEN(ft) static char ft##_ft[] = #ft;
  #define FT(ft) ft##_ft
@@ -13,7 +13,7 @@ index 45585e3..c201e8c 100644
  FTGEN(html) FTGEN(diff) FTGEN(go) FTGEN(md)
  
  char _ft[] = "/";	/* default hl */
-@@ -22,10 +22,12 @@ char msg_ft[] = "/>";	/* ex message (is never '\n' terminated) */
+@@ -21,14 +21,16 @@ char msg_ft[] = "/>";	/* ex message (is never '\n' terminated) */
  
  struct filetype fts[] = {
  	{FT(c), "\\.(c|h|cpp|hpp|cc|cs)$"},			/* C */
@@ -26,19 +26,24 @@ index 45585e3..c201e8c 100644
  	{FT(sh), "\\.(ba|z)?sh$|(ba|z|k)shrc$|profile$"},	/* shell script */
  	{FT(py), "\\.py$"},					/* python */
  	{FT(js), "\\.js$"},					/* javascript */
-@@ -93,6 +95,9 @@ default|break|continue))\\>", A(GR1, BL1 | SYN_BD, YE1)},
- 		A(MA | SYN_IGN, MA | SYN_BS | SYN_SATT, MA | SYN_BE | SYN_EATT, 2, IN, CY1), 3},
- 	{FT(c), "(\\?).+?(:)", A(SYN_IGN, YE | SYN_SATT, YE | SYN_SATT, 2, IN, CY1), 4},
+-	{FT(html), "\\.(html?|css)$"},				/* html,css */
++	{FT(html), "\\.(html?|css|sgml)$"},			/* html,css */
+ 	{FT(diff), "\\.(patch|diff|rej)$"},			/* diff */
+ 	{FT(go), "\\.go$"},					/* go */
+ 	{FT(md), "\\.md$"},					/* markdown */
+@@ -99,6 +101,9 @@ bool|const|inline|restrict|auto|(true|false|_?_?asm_?_?|mem(?:set|cpy|cmp)|free|
+ 	{FT(c), "(\\?).+?(:)", A(SYN_IGN, YE | SYN_SATT, 2, NA, CY1,
+ 				YE | SYN_SATT, 2, NA, CY1), 5},
  
 +	{FT(s), ";.*", A(BL | SYN_IT)},
 +	{FT(s), "[.]([a-zA-Z0-9_]+([ \t]*<.*>)?)", A(NA, SYN_BD)},
 +
  	{FT(roff), NULL, A(CY1 | SYN_BD), 1, 2},
  	{FT(roff), "^[.'][ \t]*(([sS][hH].*)|(de) (.*)|([^ \t\\\\]{2,}))?.*",
- 		A(BL, IN, MA | SYN_BD, BL | SYN_BD, MA | SYN_BD, BL | SYN_BD), 1},
-@@ -126,6 +131,9 @@ default|break|continue))\\>", A(GR1, BL1 | SYN_BD, YE1)},
+ 		A(BL, NA, MA | SYN_BD, BL | SYN_BD, MA | SYN_BD, BL | SYN_BD), 1},
+@@ -132,6 +137,9 @@ bool|const|inline|restrict|auto|(true|false|_?_?asm_?_?|mem(?:set|cpy|cmp)|free|
  	{FT(mk), "#.*", A(GR | SYN_IT)},
- 	{FT(mk), "([A-Za-z_%.\\-]+):", A(IN, SYN_BD)},
+ 	{FT(mk), "([A-Za-z_%.\\-]+):", A(NA, SYN_BD)},
  
 +	{FT(tcl), "#.*", A(BL | SYN_IT)},
 +	{FT(tcl), "\\$[\\{][a-zA-Z0-9_]+[\\}]", A(NA, SYN_BD)},
